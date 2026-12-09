@@ -251,3 +251,11 @@ dialog::backdrop {
     display: none !important;
   }
 }
+
+/* Grid items default to min-width:auto, so one long line can push a single-column layout
+   past the viewport on phones. Utilities (e.g. min-w-*) still override this. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}

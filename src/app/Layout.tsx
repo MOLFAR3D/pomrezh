@@ -158,14 +158,14 @@ function TabStrip() {
   const navigate = useNavigate();
   if (tabs.length < 2) return null;
   return (
-    <div className="no-print flex items-center gap-0.5 overflow-x-auto border-b border-border bg-bg px-2" role="tablist" aria-label="Відкриті модулі">
+    <div className="no-print flex items-center gap-0.5 overflow-x-auto border-b border-border bg-bg px-2 max-md:hidden" role="tablist" aria-label="Відкриті модулі">
       {tabs.map((t) => {
         const active = loc.pathname === t.path;
         return (
           <div
             key={t.path}
             className={cx(
-              'group flex items-center gap-1 border-b-2 px-2.5 py-1.5 text-[12.5px]',
+              'group flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-1.5 text-[12.5px]',
               active ? 'border-accent-hover text-text' : 'border-transparent text-text-2 hover:text-text',
             )}
           >
@@ -303,7 +303,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="no-print flex h-12 shrink-0 items-center gap-1 border-b border-border px-2 md:px-3">
             <IconButton icon={Menu} label="Меню" className="md:hidden" onClick={() => ui.setMobileNav(true)} />
-            <IconButton icon={PanelLeft} label="Бічна панель (Ctrl+\)" className="hidden md:inline-flex" onClick={ui.toggleSidebar} />
+            <IconButton icon={PanelLeft} label="Бічна панель (Ctrl+\)" className="max-md:hidden" onClick={ui.toggleSidebar} />
             <div className="ml-1 min-w-0 flex-1">
               <Breadcrumbs />
             </div>

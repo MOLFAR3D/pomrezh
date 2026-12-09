@@ -288,7 +288,7 @@ function ScriptWorkspace({
     <div className="flex h-full min-h-0 flex-col" onKeyDown={onKeyDown}>
       {/* Toolbar */}
       <div className="no-print flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-        <IconButton icon={PanelLeft} label="Зміст" active={showOutline} onClick={() => setShowOutline(!showOutline)} className="hidden md:inline-flex" />
+        <IconButton icon={PanelLeft} label="Зміст" active={showOutline} onClick={() => setShowOutline(!showOutline)} className="max-md:hidden" />
         {scripts.length > 1 && (
           <Select
             ariaLabel="Текст"

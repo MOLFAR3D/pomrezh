@@ -96,6 +96,16 @@ function Chat({ productionId, module, conn }: { productionId: string; module: st
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pasteOpen, setPasteOpen] = useState(false);
+  const [copyFallback, setCopyFallback] = useState<string | null>(null);
+  /** Copies to the clipboard; if the browser refuses, shows the text for manual copying instead of pretending. */
+  const copyText = async (text: string, okMsg: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(okMsg);
+    } catch {
+      setCopyFallback(text);
+    }
+  };
   const [proposeFrom, setProposeFrom] = useState<AiMessage | null>(null);
   const draft = useAiBus((s) => s.draft);
   const listRef = useRef<HTMLDivElement>(null);
@@ -145,10 +155,9 @@ function Chat({ productionId, module, conn }: { productionId: string; module: st
     if (!chosen || conn.state !== 'bridge') {
       // Manual exchange: copy the full prompt for an external AI.
       const text = manualPrompt(system, history, q);
-      await navigator.clipboard.writeText(text).catch(() => undefined);
       await appendMessages(c, [userMsg]);
       setInput('');
-      toast('Запит із контекстом скопійовано. Вставте його у зовнішній ШІ, а відповідь — кнопкою «Вставити відповідь».');
+      await copyText(text, 'Запит із контекстом скопійовано. Вставте його у зовнішній ШІ, а відповідь — кнопкою «Вставити відповідь».');
       return;
     }
     setBusy(true);
@@ -172,8 +181,7 @@ function Chat({ productionId, module, conn }: { productionId: string; module: st
   const copyPrompt = async () => {
     const c = conv ?? (await ensureConv());
     const { system, history } = await buildPrompt(c, input.trim());
-    await navigator.clipboard.writeText(manualPrompt(system, history, input.trim()));
-    toast('Запит із контекстом скопійовано');
+    await copyText(manualPrompt(system, history, input.trim()), 'Запит із контекстом скопійовано');
   };
 
   return (
@@ -330,6 +338,10 @@ function Chat({ productionId, module, conn }: { productionId: string; module: st
         </div>
         {chosen?.paid && <p className="mt-1 text-[11.5px] text-warning">Цей постачальник тарифікує кожен запит за вашим API-ключем.</p>}
       </div>
+      <Modal open={copyFallback !== null} onClose={() => setCopyFallback(null)} title="Скопіюйте запит вручну" wide footer={<Button onClick={() => setCopyFallback(null)}>Готово</Button>}>
+        <p className="mb-2 text-[13px] text-text-2">Браузер не дозволив записати в буфер обміну. Виділіть текст нижче (Ctrl+A, Ctrl+C) і вставте у зовнішній ШІ.</p>
+        <textarea className="field font-mono text-[12px]" rows={16} readOnly value={copyFallback ?? ''} aria-label="Текст запиту" onFocus={(e) => e.currentTarget.select()} autoFocus />
+      </Modal>
       <PasteAnswer
         open={pasteOpen}
         onClose={() => setPasteOpen(false)}

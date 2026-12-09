@@ -82,8 +82,20 @@ export default function BlockingModule() {
           </ul>
         </nav>
       )}
-      <div className="min-w-0 flex-1">
-        <BlockingEditor key={cur.id} blocking={cur} productionId={production.id} onToggleList={() => setListOpen(!listOpen)} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-center gap-2 border-b border-border px-3 py-2 lg:hidden">
+          <select className="field !h-8 !py-0" aria-label="Мізансцена" value={cur.id} onChange={(e) => setParams({ id: e.target.value })}>
+            {blockings.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+          <IconButton icon={Plus} label="Нова мізансцена" onClick={create} />
+        </div>
+        <div className="min-h-0 flex-1">
+          <BlockingEditor key={cur.id} blocking={cur} productionId={production.id} onToggleList={() => setListOpen(!listOpen)} />
+        </div>
       </div>
     </div>
   );

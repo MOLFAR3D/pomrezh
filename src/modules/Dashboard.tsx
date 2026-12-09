@@ -27,7 +27,7 @@ type SectionKey = (typeof SECTIONS)[number][0];
 
 function Panel({ title, icon: Icon, children, className, action }: { title: string; icon: typeof Flag; children: ReactNode; className?: string; action?: ReactNode }) {
   return (
-    <section className={cx('rounded-lg border border-border bg-bg-2 p-4', className)}>
+    <section className={cx('min-w-0 rounded-lg border border-border bg-bg-2 p-4', className)}>
       <div className="mb-3 flex items-center gap-2">
         <Icon size={15} className="text-accent-hover" aria-hidden />
         <h2 className="flex-1 text-[12.5px] font-semibold uppercase tracking-wide text-text-2">{title}</h2>
@@ -207,7 +207,7 @@ export default function Dashboard() {
                       <span className="w-28 shrink-0 text-[13px] text-text-2">
                         {fmtDate(r.date)} {r.start}
                       </span>
-                      <span className="truncate">{r.objectives || r.scenes || 'Репетиція'}</span>
+                      <span className="min-w-0 truncate">{r.objectives || r.scenes || 'Репетиція'}</span>
                       <span className="ml-auto shrink-0 text-[12px] text-text-3">{relDays(r.date)}</span>
                     </Link>
                   </li>

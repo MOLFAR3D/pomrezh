@@ -315,7 +315,7 @@ export function BlockingEditor({ blocking, productionId, onToggleList }: { block
     <div className="flex h-full min-h-0 flex-col" onKeyDown={onKey} tabIndex={-1}>
       {/* Toolbar */}
       <div className="no-print flex flex-wrap items-center gap-1 border-b border-border px-2 py-1.5">
-        <IconButton icon={PanelLeft} label="Список мізансцен" onClick={onToggleList} className="hidden lg:inline-flex" />
+        <IconButton icon={PanelLeft} label="Список мізансцен" onClick={onToggleList} className="max-lg:hidden" />
         <TextInput value={bk.name} onCommit={(v) => commit({ ...bk, name: v || 'Мізансцена' })} ariaLabel="Назва мізансцени" className="!h-8 !w-48 !border-transparent !bg-transparent font-display !text-[16px]" />
         <Button size="sm" variant="ghost" icon={Link2} onClick={() => setPickScene(true)} title="Прив’язати до фрагмента тексту">
           {bk.blockRef ? bk.blockRef.label.slice(0, 28) : 'Сцена…'}

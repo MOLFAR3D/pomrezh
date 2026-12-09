@@ -65,6 +65,10 @@ function validUrl(u: string): URL {
 
 async function call<T>(cfg: BridgeConfig, path: string, init?: RequestInit, timeoutMs = 8000): Promise<T> {
   const base = validUrl(cfg.url);
+  // HTTP headers accept only visible ASCII; otherwise fetch fails before sending and looks like "unreachable".
+  if (!/^[\x21-\x7e]*$/.test(cfg.token)) {
+    throw new BridgeError('Код сполучення містить недопустимі символи. Скопіюйте його з вікна мосту без змін.', 'unauthorized');
+  }
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   let res: Response;
