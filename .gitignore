@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+*.local
+.env
+.env.*
+# Private production materials must never be committed
+private/
+backups/
+*.pomrezh.json
+bridge/.bridge-state.json
+mcp/snapshot*.json
+mcp/outbox*.json

@@ -1,0 +1,567 @@
+{
+  "updatedAt": "2026-12-09",
+  "phases": [
+    {
+      "id": "research",
+      "title": "Дослідження",
+      "status": "in_progress"
+    },
+    {
+      "id": "requirements",
+      "title": "Валідація вимог",
+      "status": "in_progress"
+    },
+    {
+      "id": "architecture",
+      "title": "Архітектура",
+      "status": "in_progress"
+    },
+    {
+      "id": "ux",
+      "title": "UX/UI",
+      "status": "in_progress"
+    },
+    {
+      "id": "impl",
+      "title": "Реалізація",
+      "status": "in_progress"
+    },
+    {
+      "id": "integration",
+      "title": "Інтеграція",
+      "status": "in_progress"
+    },
+    {
+      "id": "testing",
+      "title": "Тестування",
+      "status": "in_progress"
+    },
+    {
+      "id": "security",
+      "title": "Безпека",
+      "status": "in_progress"
+    },
+    {
+      "id": "audit",
+      "title": "Самоаудит",
+      "status": "in_progress"
+    },
+    {
+      "id": "deploy",
+      "title": "Підготовка до розгортання",
+      "status": "in_progress"
+    },
+    {
+      "id": "acceptance",
+      "title": "Фінальне приймання",
+      "status": "in_progress"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "title": "Основа: дані, оболонка, PWA",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "routing",
+          "title": "Маршрутизація для GitHub Pages (HashRouter, base path)",
+          "status": "implemented",
+          "criteria": [
+            "Пряме відкриття /#/script працює",
+            "Оновлення сторінки не дає 404"
+          ],
+          "tests": [
+            "e2e: routing"
+          ]
+        },
+        {
+          "id": "db",
+          "title": "IndexedDB (Dexie), типізовані моделі, міграції",
+          "status": "implemented",
+          "criteria": [
+            "Схема версіонована",
+            "Дані зберігаються після перезавантаження"
+          ],
+          "tests": [
+            "unit: repo",
+            "e2e: persistence"
+          ]
+        },
+        {
+          "id": "layout",
+          "title": "Трипанельний макет, вкладки, хлібні крихти, режим зосередження",
+          "status": "implemented",
+          "criteria": [
+            "Бічна панель згортається",
+            "Мобільне меню"
+          ],
+          "tests": [
+            "e2e: layout"
+          ]
+        },
+        {
+          "id": "palette",
+          "title": "Палітра команд і глобальний пошук",
+          "status": "implemented",
+          "criteria": [
+            "Ctrl+K",
+            "Пошук по всіх модулях"
+          ],
+          "tests": [
+            "e2e: search"
+          ]
+        },
+        {
+          "id": "pwa",
+          "title": "PWA, офлайн",
+          "status": "implemented",
+          "criteria": [
+            "Сервіс-воркер кешує застосунок",
+            "Працює без мережі після першого завантаження"
+          ],
+          "tests": [
+            "e2e: offline"
+          ]
+        },
+        {
+          "id": "theme",
+          "title": "Темна і світла теми",
+          "status": "implemented",
+          "criteria": [
+            "Перемикання теми зберігається"
+          ],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "productions",
+      "title": "Постановки й огляд",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "prod-crud",
+          "title": "Кілька постановок, «Невчасно» порожня за замовчуванням",
+          "status": "implemented",
+          "criteria": [
+            "Створення, редагування, видалення з підтвердженням"
+          ],
+          "tests": [
+            "e2e: production"
+          ]
+        },
+        {
+          "id": "demo",
+          "title": "Окрема демо-постановка",
+          "status": "implemented",
+          "criteria": [
+            "Чітко позначена"
+          ],
+          "tests": []
+        },
+        {
+          "id": "dashboard",
+          "title": "Огляд постановки з реальним прогресом",
+          "status": "implemented",
+          "criteria": [
+            "Прогрес лише з виконаних пунктів",
+            "Налаштування розділів"
+          ],
+          "tests": [
+            "unit: progress"
+          ]
+        },
+        {
+          "id": "roadmap",
+          "title": "Редагована дорожня карта",
+          "status": "implemented",
+          "criteria": [
+            "Порядок, назви, додавання, видалення",
+            "Чек-лист, питання, залежності, дедлайни"
+          ],
+          "tests": [
+            "e2e: roadmap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "script",
+      "title": "Текст п’єси",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "import",
+          "title": "Імпорт TXT, MD, DOCX, текстового PDF",
+          "status": "implemented",
+          "criteria": [
+            "Оригінал зберігається незмінним",
+            "Попередження для сканованих PDF"
+          ],
+          "tests": [
+            "unit: parseScript",
+            "e2e: script import"
+          ],
+          "notes": "OCR сканованих PDF не реалізовано"
+        },
+        {
+          "id": "annotations",
+          "title": "Позначки на блоках і діапазонах тексту",
+          "status": "implemented",
+          "criteria": [
+            "Зберігаються після перезавантаження",
+            "Зв’язки з іншими матеріалами"
+          ],
+          "tests": [
+            "e2e: annotations"
+          ]
+        },
+        {
+          "id": "versions",
+          "title": "Версії, скорочення, порівняння, історія, undo/redo",
+          "status": "implemented",
+          "criteria": [
+            "Оригінал захищено",
+            "Порівняння поруч"
+          ],
+          "tests": [
+            "unit: diffVersions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Драматургія, персонажі, концепція",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "dramaturgy",
+          "title": "Драматургічний аналіз із кількома трактуваннями",
+          "status": "implemented",
+          "criteria": [
+            "Усі розділи",
+            "Порівняння трактувань",
+            "Історія змін"
+          ],
+          "tests": [
+            "e2e: dramaturgy"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "Подієвий ряд і редактор кривої напруги",
+          "status": "implemented",
+          "criteria": [
+            "Перетягування точок"
+          ],
+          "tests": []
+        },
+        {
+          "id": "characters",
+          "title": "Профілі персонажів і акторський склад",
+          "status": "implemented",
+          "criteria": [
+            "Профіль зберігається"
+          ],
+          "tests": [
+            "e2e: characters"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Граф взаємин, що змінюється за подіями",
+          "status": "implemented",
+          "criteria": [
+            "Зв’язки з прив’язкою до подій",
+            "Історія формулювань"
+          ],
+          "tests": [
+            "unit: effectiveRelationships"
+          ]
+        },
+        {
+          "id": "concept",
+          "title": "Концепції, мудборд, палітра, порівняння",
+          "status": "implemented",
+          "criteria": [
+            "Документ зберігається"
+          ],
+          "tests": [
+            "e2e: concept"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "title": "Мізансцени, сценографія, матеріали",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "blocking",
+          "title": "Редактор мізансцен (Konva)",
+          "status": "implemented",
+          "criteria": [
+            "Сцена, куліси, зала, сітка, масштаб",
+            "Актори з орієнтацією, об’єкти, траєкторії",
+            "Стани, ілюстративне відтворення, undo/redo, PNG"
+          ],
+          "tests": [
+            "e2e: blocking"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "Дошка сценографії і матеріалів",
+          "status": "implemented",
+          "criteria": [
+            "Зображення, файли, нотатки, кольори, посилання",
+            "Статуси, відповідальні, теги, зв’язки"
+          ],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Репетиції, партитура, журнал",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "rehearsals",
+          "title": "Календар репетицій, конфлікти, відвідування, звіти",
+          "status": "implemented",
+          "criteria": [
+            "Планування і завершення",
+            "Друк плану і звіту"
+          ],
+          "tests": [
+            "unit: findConflicts",
+            "e2e: rehearsals"
+          ]
+        },
+        {
+          "id": "cues",
+          "title": "Технічна партитура і режим вистави",
+          "status": "implemented",
+          "criteria": [
+            "Ручне підтвердження, журнал виконання"
+          ],
+          "tests": [
+            "e2e: cues"
+          ]
+        },
+        {
+          "id": "journal",
+          "title": "Режисерський журнал",
+          "status": "implemented",
+          "criteria": [
+            "Записи з типами, тегами, зв’язками"
+          ],
+          "tests": [
+            "e2e: journal"
+          ]
+        },
+        {
+          "id": "decisions",
+          "title": "Реєстр рішень з історією редакцій",
+          "status": "implemented",
+          "criteria": [
+            "Статуси: запропоноване, затверджене, відхилене, замінене"
+          ],
+          "tests": [
+            "e2e: decisions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diploma",
+      "title": "Диплом",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "diploma-doc",
+          "title": "Структура, текст, джерела, зауваження, захист",
+          "status": "implemented",
+          "criteria": [
+            "Налаштовувана структура"
+          ],
+          "tests": [
+            "e2e: diploma"
+          ]
+        },
+        {
+          "id": "diploma-export",
+          "title": "Експорт DOCX, Markdown, друк",
+          "status": "implemented",
+          "criteria": [
+            "Файли формуються"
+          ],
+          "tests": [
+            "unit: htmlToMarkdown",
+            "e2e: diploma export"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Дані та безпека",
+      "phase": "impl",
+      "features": [
+        {
+          "id": "backup",
+          "title": "Резервні копії та відновлення з валідацією",
+          "status": "implemented",
+          "criteria": [
+            "Повна копія і експорт постановки",
+            "Перевірка перед відновленням"
+          ],
+          "tests": [
+            "unit: backup",
+            "e2e: backup"
+          ]
+        },
+        {
+          "id": "storage",
+          "title": "Моніторинг сховища і попередження",
+          "status": "implemented",
+          "criteria": [
+            "Оцінка браузера",
+            "Запит постійного зберігання"
+          ],
+          "tests": []
+        },
+        {
+          "id": "sanitize",
+          "title": "Санітизація HTML і безпечні посилання",
+          "status": "implemented",
+          "criteria": [
+            "XSS-вектори вирізаються"
+          ],
+          "tests": [
+            "unit: sanitize"
+          ]
+        },
+        {
+          "id": "secrets",
+          "title": "Відсутність секретів у бандлі",
+          "status": "implemented",
+          "criteria": [
+            "Перевірка скриптом"
+          ],
+          "tests": [
+            "script: check-bundle-secrets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "ШІ «Помреж»",
+      "phase": "integration",
+      "features": [
+        {
+          "id": "ai-panel",
+          "title": "Панель помічника, розмови за модулями, локальна історія",
+          "status": "implemented",
+          "criteria": [
+            "Працює без ШІ (ручний обмін)"
+          ],
+          "tests": [
+            "e2e: ai manual"
+          ]
+        },
+        {
+          "id": "ai-context",
+          "title": "Конструктор контексту з контролем згоди",
+          "status": "implemented",
+          "criteria": [
+            "Позначки походження",
+            "Захист від prompt injection"
+          ],
+          "tests": [
+            "unit: context"
+          ]
+        },
+        {
+          "id": "ai-proposals",
+          "title": "Пропозиції змін з порівнянням і вибірковим прийняттям",
+          "status": "implemented",
+          "criteria": [
+            "Знімок перед прийняттям"
+          ],
+          "tests": [
+            "unit: proposals"
+          ]
+        },
+        {
+          "id": "ai-status",
+          "title": "Правдивий статус підключення",
+          "status": "implemented",
+          "criteria": [
+            "Не показує «підключено» без перевірки"
+          ],
+          "tests": [
+            "e2e: ai status"
+          ]
+        },
+        {
+          "id": "bridge",
+          "title": "Локальний міст: Sign in with ChatGPT, Claude Code CLI, API",
+          "status": "implemented",
+          "criteria": [
+            "Токен сполучення, обмеження origin"
+          ],
+          "tests": [
+            "bridge smoke test"
+          ],
+          "notes": "Вхід через ChatGPT реалізовано за документацією, наскрізно з реальним акаунтом не перевірено"
+        },
+        {
+          "id": "mcp",
+          "title": "MCP-сервер (лише читання за замовчуванням)",
+          "status": "implemented",
+          "criteria": [
+            "Читає знімок, переданий мостом"
+          ],
+          "tests": [
+            "mcp smoke test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "title": "Розгортання",
+      "phase": "deploy",
+      "features": [
+        {
+          "id": "ci",
+          "title": "GitHub Actions: тести, збірка, Pages",
+          "status": "implemented",
+          "criteria": [
+            "Workflow налаштовано"
+          ],
+          "tests": [],
+          "notes": "Не запускався: віддалений репозиторій не створено (потрібен дозвіл)"
+        }
+      ]
+    }
+  ],
+  "knownIssues": [
+    "OCR для сканованих PDF не реалізовано"
+  ],
+  "blockers": [
+    "Публікація на GitHub Pages потребує вашого дозволу на створення віддаленого репозиторію"
+  ],
+  "nextAction": "Запустити тести та оновити статуси",
+  "testRun": {
+    "date": "—",
+    "unit": "не запускалися",
+    "e2e": "не запускалися"
+  }
+}
