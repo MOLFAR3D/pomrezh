@@ -29,7 +29,7 @@ interface Manifest {
   knownIssues: string[];
   blockers: string[];
   nextAction: string;
-  testRun: { date: string; unit: string; e2e: string };
+  testRun: { date: string; unit: string; node?: string; e2e: string };
 }
 
 const STATUS: Record<Status, [string, 'neutral' | 'accent' | 'success' | 'warning' | 'danger']> = {
@@ -63,7 +63,7 @@ export function DevChecklist() {
       </div>
       <div className="mb-4 rounded-md border border-border p-3 text-[13px]">
         <div>
-          <span className="text-text-3">Останній запуск тестів:</span> {m.testRun.date} · модульні: {m.testRun.unit} · e2e: {m.testRun.e2e}
+          <span className="text-text-3">Останній запуск тестів:</span> {m.testRun.date} · модульні: {m.testRun.unit}{m.testRun.node ? ` · міст і MCP: ${m.testRun.node}` : ''} · e2e: {m.testRun.e2e}
         </div>
         <div className="mt-1">
           <span className="text-text-3">Наступна дія:</span> {m.nextAction}

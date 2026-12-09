@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const BASE = '/pomrezh/';
+const BASE = process.env.BASE_PATH ?? '/pomrezh/';
 const PORT = 4173;
 
 export default defineConfig({

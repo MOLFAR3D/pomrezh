@@ -4,52 +4,52 @@
     {
       "id": "research",
       "title": "Дослідження",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "requirements",
       "title": "Валідація вимог",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "architecture",
       "title": "Архітектура",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "ux",
       "title": "UX/UI",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "impl",
       "title": "Реалізація",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "integration",
       "title": "Інтеграція",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "testing",
       "title": "Тестування",
-      "status": "in_progress"
+      "status": "tested"
     },
     {
       "id": "security",
       "title": "Безпека",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "audit",
       "title": "Самоаудит",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "id": "deploy",
       "title": "Підготовка до розгортання",
-      "status": "in_progress"
+      "status": "blocked"
     },
     {
       "id": "acceptance",
@@ -66,62 +66,61 @@
         {
           "id": "routing",
           "title": "Маршрутизація для GitHub Pages (HashRouter, base path)",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Пряме відкриття /#/script працює",
             "Оновлення сторінки не дає 404"
           ],
           "tests": [
-            "e2e: routing"
+            "e2e smoke: усі 14 маршрутів"
           ]
         },
         {
           "id": "db",
           "title": "IndexedDB (Dexie), типізовані моделі, міграції",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Схема версіонована",
             "Дані зберігаються після перезавантаження"
           ],
           "tests": [
-            "unit: repo",
-            "e2e: persistence"
+            "unit data.test: перший запуск, каскад, історія"
           ]
         },
         {
           "id": "layout",
           "title": "Трипанельний макет, вкладки, хлібні крихти, режим зосередження",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Бічна панель згортається",
             "Мобільне меню"
           ],
           "tests": [
-            "e2e: layout"
+            "e2e layout: десктоп і мобільний, без переповнення"
           ]
         },
         {
           "id": "palette",
           "title": "Палітра команд і глобальний пошук",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Ctrl+K",
             "Пошук по всіх модулях"
           ],
           "tests": [
-            "e2e: search"
+            "e2e layout: Ctrl+K → перехід"
           ]
         },
         {
           "id": "pwa",
           "title": "PWA, офлайн",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Сервіс-воркер кешує застосунок",
             "Працює без мережі після першого завантаження"
           ],
           "tests": [
-            "e2e: offline"
+            "e2e data-ai: офлайн після першого відвідування"
           ]
         },
         {
@@ -131,7 +130,9 @@
           "criteria": [
             "Перемикання теми зберігається"
           ],
-          "tests": []
+          "tests": [
+            "лише візуальний огляд скриншотів"
+          ]
         }
       ]
     },
@@ -143,33 +144,35 @@
         {
           "id": "prod-crud",
           "title": "Кілька постановок, «Невчасно» порожня за замовчуванням",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Створення, редагування, видалення з підтвердженням"
           ],
           "tests": [
-            "e2e: production"
+            "e2e modules: перейменування; unit: «Невчасно» порожня"
           ]
         },
         {
           "id": "demo",
           "title": "Окрема демо-постановка",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Чітко позначена"
           ],
-          "tests": []
+          "tests": [
+            "unit data.test"
+          ]
         },
         {
           "id": "dashboard",
           "title": "Огляд постановки з реальним прогресом",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Прогрес лише з виконаних пунктів",
             "Налаштування розділів"
           ],
           "tests": [
-            "unit: progress"
+            "unit progress; візуальний огляд"
           ]
         },
         {
@@ -181,7 +184,7 @@
             "Чек-лист, питання, залежності, дедлайни"
           ],
           "tests": [
-            "e2e: roadmap"
+            "логіку прогресу покрито unit; редагування етапів — лише вручну"
           ]
         }
       ]
@@ -194,27 +197,26 @@
         {
           "id": "import",
           "title": "Імпорт TXT, MD, DOCX, текстового PDF",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Оригінал зберігається незмінним",
             "Попередження для сканованих PDF"
           ],
           "tests": [
-            "unit: parseScript",
-            "e2e: script import"
+            "e2e script: TXT, cp1251, DOCX, PDF"
           ],
           "notes": "OCR сканованих PDF не реалізовано"
         },
         {
           "id": "annotations",
           "title": "Позначки на блоках і діапазонах тексту",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Зберігаються після перезавантаження",
             "Зв’язки з іншими матеріалами"
           ],
           "tests": [
-            "e2e: annotations"
+            "e2e script: позначка зберігається після перезавантаження"
           ]
         },
         {
@@ -226,7 +228,7 @@
             "Порівняння поруч"
           ],
           "tests": [
-            "unit: diffVersions"
+            "unit diffVersions; undo/redo і скорочення без e2e"
           ]
         }
       ]
@@ -246,7 +248,7 @@
             "Історія змін"
           ],
           "tests": [
-            "e2e: dramaturgy"
+            "без автоматичних тестів"
           ]
         },
         {
@@ -256,29 +258,31 @@
           "criteria": [
             "Перетягування точок"
           ],
-          "tests": []
+          "tests": [
+            "e2e лише створення події"
+          ]
         },
         {
           "id": "characters",
           "title": "Профілі персонажів і акторський склад",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Профіль зберігається"
           ],
           "tests": [
-            "e2e: characters"
+            "e2e modules"
           ]
         },
         {
           "id": "graph",
           "title": "Граф взаємин, що змінюється за подіями",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Зв’язки з прив’язкою до подій",
             "Історія формулювань"
           ],
           "tests": [
-            "unit: effectiveRelationships"
+            "unit effectiveRelationships; UI графа без e2e"
           ]
         },
         {
@@ -289,7 +293,7 @@
             "Документ зберігається"
           ],
           "tests": [
-            "e2e: concept"
+            "e2e лише створення"
           ]
         }
       ]
@@ -302,14 +306,14 @@
         {
           "id": "blocking",
           "title": "Редактор мізансцен (Konva)",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Сцена, куліси, зала, сітка, масштаб",
             "Актори з орієнтацією, об’єкти, траєкторії",
             "Стани, ілюстративне відтворення, undo/redo, PNG"
           ],
           "tests": [
-            "e2e: blocking"
+            "e2e modules: створення, декорація, стан"
           ]
         },
         {
@@ -320,7 +324,9 @@
             "Зображення, файли, нотатки, кольори, посилання",
             "Статуси, відповідальні, теги, зв’язки"
           ],
-          "tests": []
+          "tests": [
+            "без автоматичних тестів"
+          ]
         }
       ]
     },
@@ -332,47 +338,46 @@
         {
           "id": "rehearsals",
           "title": "Календар репетицій, конфлікти, відвідування, звіти",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Планування і завершення",
             "Друк плану і звіту"
           ],
           "tests": [
-            "unit: findConflicts",
-            "e2e: rehearsals"
+            "e2e modules; unit findConflicts"
           ]
         },
         {
           "id": "cues",
           "title": "Технічна партитура і режим вистави",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Ручне підтвердження, журнал виконання"
           ],
           "tests": [
-            "e2e: cues"
+            "e2e modules: режим вистави"
           ]
         },
         {
           "id": "journal",
           "title": "Режисерський журнал",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Записи з типами, тегами, зв’язками"
           ],
           "tests": [
-            "e2e: journal"
+            "e2e modules"
           ]
         },
         {
           "id": "decisions",
           "title": "Реєстр рішень з історією редакцій",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Статуси: запропоноване, затверджене, відхилене, замінене"
           ],
           "tests": [
-            "e2e: decisions"
+            "e2e modules"
           ]
         }
       ]
@@ -390,19 +395,18 @@
             "Налаштовувана структура"
           ],
           "tests": [
-            "e2e: diploma"
+            "e2e лише додавання розділу"
           ]
         },
         {
           "id": "diploma-export",
           "title": "Експорт DOCX, Markdown, друк",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Файли формуються"
           ],
           "tests": [
-            "unit: htmlToMarkdown",
-            "e2e: diploma export"
+            "e2e: DOCX (PK-архів) і Markdown"
           ]
         }
       ]
@@ -415,14 +419,13 @@
         {
           "id": "backup",
           "title": "Резервні копії та відновлення з валідацією",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Повна копія і експорт постановки",
             "Перевірка перед відновленням"
           ],
           "tests": [
-            "unit: backup",
-            "e2e: backup"
+            "unit round-trip; e2e відновлення в чистому браузері"
           ]
         },
         {
@@ -433,28 +436,30 @@
             "Оцінка браузера",
             "Запит постійного зберігання"
           ],
-          "tests": []
+          "tests": [
+            "без автоматичних тестів"
+          ]
         },
         {
           "id": "sanitize",
           "title": "Санітизація HTML і безпечні посилання",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "XSS-вектори вирізаються"
           ],
           "tests": [
-            "unit: sanitize"
+            "unit sanitize"
           ]
         },
         {
           "id": "secrets",
           "title": "Відсутність секретів у бандлі",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Перевірка скриптом"
           ],
           "tests": [
-            "script: check-bundle-secrets"
+            "scripts/check-bundle-secrets.mjs"
           ]
         }
       ]
@@ -467,12 +472,12 @@
         {
           "id": "ai-panel",
           "title": "Панель помічника, розмови за модулями, локальна історія",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Працює без ШІ (ручний обмін)"
           ],
           "tests": [
-            "e2e: ai manual"
+            "e2e: ручний обмін"
           ]
         },
         {
@@ -484,29 +489,29 @@
             "Захист від prompt injection"
           ],
           "tests": [
-            "unit: context"
+            "unit fenceUntrusted; вибір контексту без e2e"
           ]
         },
         {
           "id": "ai-proposals",
           "title": "Пропозиції змін з порівнянням і вибірковим прийняттям",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Знімок перед прийняттям"
           ],
           "tests": [
-            "unit: proposals"
+            "unit diffParagraphs/applyHunks; UI без e2e"
           ]
         },
         {
           "id": "ai-status",
           "title": "Правдивий статус підключення",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Не показує «підключено» без перевірки"
           ],
           "tests": [
-            "e2e: ai status"
+            "e2e з реальним мостом; node --test bridge"
           ]
         },
         {
@@ -517,19 +522,19 @@
             "Токен сполучення, обмеження origin"
           ],
           "tests": [
-            "bridge smoke test"
+            "node --test: безпека, статус, відмови. Реальний вхід ChatGPT і Claude Code не перевірено"
           ],
           "notes": "Вхід через ChatGPT реалізовано за документацією, наскрізно з реальним акаунтом не перевірено"
         },
         {
           "id": "mcp",
           "title": "MCP-сервер (лише читання за замовчуванням)",
-          "status": "implemented",
+          "status": "tested",
           "criteria": [
             "Читає знімок, переданий мостом"
           ],
           "tests": [
-            "mcp smoke test"
+            "node --test mcp: stdio JSON-RPC"
           ]
         }
       ]
@@ -546,22 +551,28 @@
           "criteria": [
             "Workflow налаштовано"
           ],
-          "tests": [],
+          "tests": [
+            "workflow написано, на GitHub не запускався — немає віддаленого репозиторію"
+          ],
           "notes": "Не запускався: віддалений репозиторій не створено (потрібен дозвіл)"
         }
       ]
     }
   ],
   "knownIssues": [
-    "OCR для сканованих PDF не реалізовано"
+    "OCR для сканованих PDF не реалізовано",
+    "Реальний вхід «Sign in with ChatGPT» не перевірено наскрізно (немає облікового запису для тесту); CORS OpenAI не стосується — запити йдуть із мосту",
+    "Бекенд Claude Code вимкнено за замовчуванням: умови підписки Anthropic обмежують використання в сторонніх застосунках",
+    "4 помірні вразливості npm audit у залежностях збірки (workbox-build), не потрапляють у бандл"
   ],
   "blockers": [
-    "Публікація на GitHub Pages потребує вашого дозволу на створення віддаленого репозиторію"
+    "Створення віддаленого репозиторію і публікація на GitHub Pages — лише з вашого дозволу"
   ],
-  "nextAction": "Запустити тести та оновити статуси",
+  "nextAction": "Ваше приймання: пройти сценарії з TESTING.md і позначити функції як «Перевірено»; вирішити щодо публікації",
   "testRun": {
-    "date": "—",
-    "unit": "не запускалися",
-    "e2e": "не запускалися"
+    "date": "2026-12-09",
+    "unit": "28/28 (Vitest)",
+    "node": "9/9 (node --test: міст, MCP)",
+    "e2e": "25 пройдено, 5 пропущено свідомо (ручні скриншоти) — Playwright, Chromium, десктоп і Pixel 7"
   }
 }
