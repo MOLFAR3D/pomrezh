@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:secrets": "node scripts/check-bundle-secrets.mjs",
-    "test:node": "node --test bridge/ mcp/",
+    "test:node": "node --test \"bridge/*.test.mjs\" \"mcp/*.test.mjs\"",
     "bridge": "node bridge/pomrezh-bridge.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
